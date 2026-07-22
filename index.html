@@ -78,11 +78,6 @@
   .ph{background:var(--alt);color:var(--muted);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;text-align:center;border-radius:var(--radius);padding:14px;border:1px solid var(--line);}
   .ph .ph-ico{font-size:1.4rem;color:var(--teal);}
 
-  #proto-banner{background:var(--ink);color:#d4d8d9;font-size:.76rem;height:40px;padding:0 24px;display:flex;align-items:center;justify-content:center;gap:16px;text-align:center;overflow:hidden;}
-  #proto-banner b{color:#fff;}
-  #proto-banner button{background:none;border:1px solid #3a3f41;color:#d4d8d9;border-radius:6px;padding:3px 10px;cursor:pointer;font-size:.72rem;flex-shrink:0;font-family:var(--sans);}
-
-
   header.site{position:sticky;top:0;z-index:200;background:#fff;border-bottom:1px solid var(--line);}
   .header-inner{display:flex;align-items:center;justify-content:space-between;padding:0 24px;gap:20px;height:72px;}
   .brand-logo{height:22px;width:auto;flex-shrink:0;display:block;}
@@ -111,7 +106,7 @@
   }
 
   /* ---- HERO ---- */
-  .hero{background:var(--paper);padding:40px 0;min-height:calc(94vh - 112px);display:flex;align-items:center;}
+  .hero{background:var(--paper);padding:40px 0;min-height:calc(94vh - 72px);display:flex;align-items:center;}
   .hero-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;width:100%;transform:translateY(-17%);}
   @media(max-width:900px){.hero-grid{grid-template-columns:1fr;transform:none;} .hero{min-height:0 !important;}}
   .hero-tagline{font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--teal);text-transform:uppercase;margin-bottom:12px;}
@@ -193,11 +188,10 @@
   .case-card:hover{box-shadow:0 10px 26px -18px rgba(40,145,155,.4);}
   .case-photo{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);}
   .case-photo img{width:100%;height:100%;object-fit:cover;}
-  .case-card .case-body{padding:18px 20px;flex:1;}
+  .case-card .case-body{padding:18px 20px 22px;flex:1;}
   .case-card h4{font-size:.96rem;}
   .case-card .case-tag{font-size:.68rem;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:.05em;}
   .case-modal-body .case-tag{font-size:.68rem;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:.05em;}
-  .case-card .case-cta{padding:0 20px 20px;}
 
   /* reviews */
   .reviews-slider-wrap{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:14px;row-gap:20px;align-items:center;}
@@ -340,11 +334,6 @@
 </style>
 </head>
 <body>
-
-<div id="proto-banner">
-  <span>✦ <b>Дизайн-версія прототипу.</b> Лого і кольори: оригінальні бренд-файли клієнта. Фото: тимчасові стокові, підлягають заміні. Тексти в «Переваги», «Поширені запитання», «Відгуки», «Етапи»: чорновий копірайт на узгодження.</span>
-  <button onclick="document.getElementById('proto-banner').style.display='none'; adjustHeroHeight();">Закрити ✕</button>
-</div>
 
 <header class="site">
   <div class="header-inner">
@@ -906,7 +895,6 @@ function renderHome(){
         <div class="case-tag">${c.tag}</div>
         <h4>${c.title}</h4>
       </div>
-      <div class="case-cta"><button type="button" class="btn btn-primary btn-block" onclick="openCaseModal(${i})">Детальніше</button></div>
     </div>`).join('');
 
   renderReviews();
@@ -1032,7 +1020,6 @@ function renderCasesPage(){
         <div class="case-tag">${c.tag}</div>
         <h4>${c.title}</h4>
       </div>
-      <div class="case-cta"><button type="button" class="btn btn-primary btn-block" onclick="openCaseModal(${i})">Детальніше</button></div>
     </div>`).join('');
   mountForm('cases');
 }
@@ -1357,10 +1344,8 @@ function adjustHeroHeight(){
   const hero = document.querySelector('.hero');
   if(!hero) return;
   if(window.innerWidth <= 900){ hero.style.minHeight = ''; return; }
-  const banner = document.getElementById('proto-banner');
   const header = document.querySelector('header.site');
   let chrome = 0;
-  if(banner && banner.style.display !== 'none') chrome += banner.offsetHeight;
   if(header) chrome += header.offsetHeight;
   hero.style.minHeight = Math.max(0, window.innerHeight * 0.94 - chrome) + 'px';
 }
