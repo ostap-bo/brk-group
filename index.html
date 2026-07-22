@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BRK GROUP — дизайн-прототип</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234ab3bd'/%3E%3Cstop offset='1' stop-color='%2328919b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='Arial, Helvetica, sans-serif' font-weight='800' font-size='34' fill='white' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -46,8 +47,6 @@
   .page.active{animation:fadeIn .35s ease;}
   .hero-copy{animation:fadeInUp .7s cubic-bezier(.22,.61,.36,1) both;}
   .hero-photo{animation:fadeInUp .8s cubic-bezier(.22,.61,.36,1) .12s both;}
-  .card,.service-cat-card,.case-card,.stat-item,.ph{transition:transform .25s ease,box-shadow .25s ease;}
-  .card:hover,.stat-item:hover{transform:translateY(-4px);}
   .btn{transition:.18s ease,transform .15s ease;}
   .btn:active{transform:scale(.96);}
   @media(prefers-reduced-motion:reduce){
@@ -184,8 +183,7 @@
   .step-card p{font-size:.84rem;color:var(--muted);margin:0;}
 
   /* cases */
-  .case-card{overflow:hidden;padding:0;transition:.15s ease;display:flex;flex-direction:column;}
-  .case-card:hover{box-shadow:0 10px 26px -18px rgba(40,145,155,.4);}
+  .case-card{overflow:hidden;padding:0;display:flex;flex-direction:column;}
   .case-photo{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);}
   .case-photo img{width:100%;height:100%;object-fit:cover;}
   .case-card .case-body{padding:18px 20px 22px;flex:1;}
